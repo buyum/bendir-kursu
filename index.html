@@ -174,32 +174,22 @@ button:focus-visible,a:focus-visible{outline:3px solid #88aa98;outline-offset:3p
 .video-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:230px;padding:28px 15px;border:1px dashed #b8c9c0;border-radius:12px;background:#f4f8f5;color:#526b5d;text-align:center}
 .video-placeholder svg{width:76px;height:76px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .video-placeholder p{margin:0;font-size:1rem;line-height:1.5;font-weight:600}
-</style></head><body><div class="compact-header" id="compactHeader" aria-hidden="true"><div class="compact-header-inner"><span class="compact-header-mark" aria-hidden="true">♫</span><span class="compact-header-name">Bendir Kursu</span></div></div><header class="hero-header"><a class="hero-home-link" href="https://buyum.github.io/bendir-kursu/" target="_self" aria-label="Bendir Kursu ana sayfasına dön"><div class="hero-content"><span class="hero-kicker">TASAVVUF MÛSİKÎSİ · BENDİR EĞİTİMİ</span><h1>Bendir Kursu</h1><p>Usûlleri öğren, ritmi hisset.</p></div></a></header><main><nav class="main-tabs" aria-label="Ana menü"><button type="button" data-view="dersler" class="selected"><span class="nav-icon" aria-hidden="true">▤</span><span>Dersler</span></button><button type="button" data-view="notalar"><span class="nav-icon" aria-hidden="true">♫</span><span>Usûl Notaları</span></button><button type="button" data-view="videolar"><span class="nav-icon" aria-hidden="true">▷</span><span>Alıştırma Videoları</span></button><button type="button" data-view="temel"><span class="nav-icon" aria-hidden="true">✧</span><span>Temel Bilgiler</span></button></nav><div id="lessonControls" class="lesson-picker"><label for="lessonSelect">Ders Seçimi</label><select id="lessonSelect" aria-label="Ders seçimi"></select></div><section id="home" hidden></section><section id="detail" class="card" hidden></section><section id="library" hidden></section></main><footer class="site-footer"><div class="footer-brand">Bendir Kursu</div><div class="build-meta" id="buildMeta" aria-label="Sürüm ve son güncelleme">Sürüm 1.35 · Son güncelleme tarihi yayınlandıktan sonra görüntülenir.</div><button type="button" id="refreshPage" class="refresh-link" aria-label="Sayfayı yeniden yükle">↻ Sayfayı yenile</button></footer><div class="notation-lightbox" id="notationLightbox" role="dialog" aria-modal="true" aria-label="Nota görseli" hidden><div class="notation-lightbox-toolbar"><span class="notation-lightbox-title" id="notationLightboxTitle"></span><button type="button" class="notation-lightbox-close" id="notationLightboxClose" aria-label="Kapat">×</button></div><div class="notation-lightbox-stage" id="notationLightboxStage"><img class="notation-lightbox-image" id="notationLightboxImage" alt=""></div><div class="notation-lightbox-hint">İki parmakla yakınlaştırın · Görseli sürükleyin · Kapatmak için ×</div></div><script>
-// Visible course version is maintained manually; GitHub supplies the commit date.
-const COURSE_VERSION = "1.35";
-// GitHub commit information is loaded only on the published site.
-// A local file preview deliberately displays "Önizleme" instead of an invented commit.
-async function loadBuildMeta(){
+</style></head><body><div class="compact-header" id="compactHeader" aria-hidden="true"><div class="compact-header-inner"><span class="compact-header-mark" aria-hidden="true">♫</span><span class="compact-header-name">Bendir Kursu</span></div></div><header class="hero-header"><a class="hero-home-link" href="https://buyum.github.io/bendir-kursu/" target="_self" aria-label="Bendir Kursu ana sayfasına dön"><div class="hero-content"><span class="hero-kicker">TASAVVUF MÛSİKÎSİ · BENDİR EĞİTİMİ</span><h1>Bendir Kursu</h1><p>Usûlleri öğren, ritmi hisset.</p></div></a></header><main><nav class="main-tabs" aria-label="Ana menü"><button type="button" data-view="dersler" class="selected"><span class="nav-icon" aria-hidden="true">▤</span><span>Dersler</span></button><button type="button" data-view="notalar"><span class="nav-icon" aria-hidden="true">♫</span><span>Usûl Notaları</span></button><button type="button" data-view="videolar"><span class="nav-icon" aria-hidden="true">▷</span><span>Alıştırma Videoları</span></button><button type="button" data-view="temel"><span class="nav-icon" aria-hidden="true">✧</span><span>Temel Bilgiler</span></button></nav><div id="lessonControls" class="lesson-picker"><label for="lessonSelect">Ders Seçimi</label><select id="lessonSelect" aria-label="Ders seçimi"></select></div><section id="home" hidden></section><section id="detail" class="card" hidden></section><section id="library" hidden></section></main><footer class="site-footer"><div class="footer-brand">Bendir Kursu</div><div class="build-meta" id="buildMeta" aria-label="Sürüm ve son güncelleme">Sürüm 1.35 · Son güncelleme tarihi yayınlandıktan sonra görüntülenir.</div><button type="button" id="refreshPage" class="refresh-link" aria-label="Sayfayı yeniden yükle">↻ Sayfayı yenile</button></footer><div class="notation-lightbox" id="notationLightbox" role="dialog" aria-modal="true" aria-label="Nota görseli" hidden><div class="notation-lightbox-toolbar"><span class="notation-lightbox-title" id="notationLightboxTitle"></span><button type="button" class="notation-lightbox-close" id="notationLightboxClose" aria-label="Kapat">×</button></div><div class="notation-lightbox-stage" id="notationLightboxStage"><img class="notation-lightbox-image" id="notationLightboxImage" alt=""></div><div class="notation-lightbox-hint">İki parmakla yakınlaştırın · Görseli sürükleyin · Kapatmak için ×</div></div><script src="build-info.js"></script><script>
+// Version und Commit-Datum stammen aus build-info.js (wird bei jedem Commit automatisch erzeugt).
+// Die Versionsnummer wird in der Datei VERSION gepflegt.
+function showBuildMeta(){
  const el=document.getElementById('buildMeta');
- if(location.protocol==='file:')return;
- const url='https://api.github.com/repos/buyum/bendir-kursu/commits?per_page=1&_='+Date.now();
- try{
-  const response=await fetch(url,{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
-  if(!response.ok)throw new Error('GitHub API unavailable');
-  const commits=await response.json();
-  const latest=commits[0];
-  if(!latest?.sha || !latest?.commit?.committer?.date)throw new Error('Missing commit data');
-  
-  const date=new Date(latest.commit.committer.date);
-  const formatted=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(date);
-  el.replaceChildren();
-  el.textContent='Sürüm '+COURSE_VERSION+' · Son güncelleme tarihi: '+formatted+' (TR)';
- }catch{
-  el.replaceChildren();
-  el.textContent='Sürüm '+COURSE_VERSION+' · Son güncelleme tarihi şu anda görüntülenemiyor.';
+ const info=window.BUILD_INFO;
+ const date=info?new Date(info.committed):null;
+ if(!info||!date||isNaN(date)){
+  el.textContent='Sürüm bilgisi şu anda görüntülenemiyor.';
+  return;
  }
+ const formatted=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(date);
+ const isPublic=location.hostname==='buyum.github.io';
+ el.textContent='Sürüm '+info.version+' · Son güncelleme tarihi: '+formatted+' (TR)'+(isPublic?'':' · Önizleme');
 }
-loadBuildMeta();
+showBuildMeta();
 // Reload the HTML with a unique URL to bypass an older browser cache entry.
 // This cannot make an unpublished GitHub Pages deployment appear early.
 document.getElementById('refreshPage').addEventListener('click',()=>{
